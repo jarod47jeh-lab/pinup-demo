@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette de démonstration, brasserie Pin-Up</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Diva, Muse, Effrontée, Sauvage : ouvrez les bières artisanales Pin-Up, brassées à Ayguesvives. Bouteilles, fûts et location de tireuses.">
+<link rel="icon" href="assets/logo.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#BBD65A;--ink:#10291A;--k:#17120E;--cream:#FFF8E8;--pad:clamp(18px,4.4vw,72px);--max:1360px;--gap:clamp(20px,2.6vw,40px);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--k)}
+body{font:500 18px/1.5 Outfit,system-ui,sans-serif;color:var(--k);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}ul{list-style:none}
+h1,h2,h3,.sh{font:400 1em/1.06 Shrikhand,"Cooper Black",serif;text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+
+/* Lettrage de l'étiquette : crème, relief noir, contour crème */
+.pin{isolation:isolate;color:var(--cream);line-height:1.12}
+.pin i{display:inline-block;font-style:normal;white-space:nowrap}.pin span{position:relative;display:inline-block;-webkit-text-stroke:.075em var(--k);paint-order:stroke fill;text-shadow:.012em .015em 0 var(--k),.024em .03em 0 var(--k),.036em .045em 0 var(--k),.048em .06em 0 var(--k),.06em .075em 0 var(--k),.07em .09em 0 var(--k)}
+.pin span::before{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.19em var(--cream);text-shadow:.035em .045em 0 var(--cream),.07em .09em 0 var(--cream)}
+
+/* Boutons : même relief que le lettrage, s'enfoncent au clic */
+.btn,.chip{position:relative;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;white-space:nowrap;border:3px solid var(--k);border-radius:16px;background:var(--cream);color:var(--k);box-shadow:4px 5px 0 var(--k);overflow:hidden;isolation:isolate;transition:transform .18s var(--out),box-shadow .18s var(--out),color .18s}
+.btn{min-height:54px;padding:0 24px}.chip{min-height:48px;padding:0 16px;border-radius:14px}
+.btn::before,.chip::before{content:"";position:absolute;inset:-2px;z-index:-1;background:#C21F1F;transform:translateY(103%);transition:transform .28s var(--out)}
+.chip[aria-pressed=true],.chip.has{background:var(--k);color:var(--cream)}
+@media(hover:hover){.btn:hover,.chip:hover{transform:translate(-2px,-3px);box-shadow:7px 9px 0 var(--k);color:var(--cream)}.btn:hover::before,.chip:hover::before{transform:none}}
+.btn:active,.chip:active{transform:translate(4px,5px);box-shadow:0 0 0 var(--k);transition-duration:.08s}
+.btn svg{width:20px;margin-left:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s var(--out)}@media(hover:hover){.btn:hover svg{transform:translateX(5px)}}
+
+/* Cadre commun à toutes les photos */
+.fr{position:relative;overflow:hidden;border:3px solid var(--k);border-radius:24px;box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--k),14px 17px 0 9px var(--k);background:var(--k);margin:9px 23px 42px 9px}
+.fr img{width:100%;height:100%;object-fit:cover}.fr [data-p]{position:absolute;left:0;top:-8%;height:116%;will-change:transform}
+
+.top{position:fixed;z-index:40;left:0;right:0;top:0;padding:14px clamp(12px,2.4vw,34px);pointer-events:none}
+.top>div{display:flex;align-items:center;gap:26px;max-width:calc(var(--max) + 60px);margin:auto;padding:6px 8px 6px 16px;border:3px solid transparent;border-radius:22px;pointer-events:auto;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.top img{height:56px;transition:height .25s var(--out),transform .25s var(--out)}@media(hover:hover){.top a:hover img{transform:rotate(-4deg) scale(1.06)}}
+.top nav{flex:1;display:flex;align-items:center;gap:24px;font-weight:700}.top nav a:not(.btn){position:relative;text-decoration:none;padding:11px 0}.top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--out)}
+@media(hover:hover){.top nav a:not(.btn):hover::after{transform:none}}.top nav a[aria-current]::after{transform:none}.top .btn{margin-left:auto;min-height:48px;padding:0 18px}
+.top.bar>div{background:var(--cream);border-color:var(--k);box-shadow:4px 5px 0 var(--k)}.top.bar img{height:46px}
+
+#track{height:calc(100svh*7);background:var(--bg);transition:background-color .35s}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink)}
+.ui{position:absolute;z-index:4;will-change:transform,opacity}
+#a1{left:var(--pad);bottom:calc(5svh + 96px);width:44vw}#a1 h1{font-size:min(7.3vw,14.5svh)}
+#a2{right:var(--pad);bottom:calc(5svh + 88px);width:min(300px,23vw);font-size:21px;line-height:1.4}
+#t2{left:var(--pad);bottom:calc(5svh + 96px);width:35vw}#t2 h2{font-size:min(4.2vw,8.6svh)}
+#t3{left:0;right:0;top:max(92px,11svh);text-align:center;padding:0 20px}#t3 h2{font-size:min(4.6vw,8svh)}#t3 p{margin:8px 0 10px}
+#pick{left:var(--pad);bottom:5svh;display:flex;gap:12px}
+#fx{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.bt{position:absolute;left:0;top:0;width:235px;height:970px;z-index:3;transform-origin:0 0;will-change:transform}#in{position:absolute;inset:0}.sl{position:absolute;inset:0;will-change:transform}.sl img{position:absolute;left:0;top:0;width:235px;height:970px}.face{position:absolute;left:3px;width:229px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#F0A93A,#B8640F 62%,#5C2B08)}
+.lab{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:14px;will-change:transform,opacity;pointer-events:none}.lab i{display:block;flex:none;height:3px;background:var(--ink);transform-origin:0 50%}.lab div{width:min(300px,24vw)}.lab b{display:block;font:400 clamp(24px,2.2vw,34px)/1.1 Shrikhand,serif}.lab span{display:block;line-height:1.35;margin-top:3px}
+.mate{position:absolute;left:0;top:0;z-index:2;width:235px;height:970px;transform-origin:0 0}.tag{position:absolute;z-index:5;left:0;top:0;width:var(--w);display:flex;flex-direction:column;justify-content:flex-end;line-height:1.25;text-align:center}.tag b{font:400 27px/1.15 Shrikhand,serif;transition:transform .2s var(--out)}@media(hover:hover){.tag:hover b{transform:scale(1.12) rotate(-3deg)}}
+
+.band{position:relative;z-index:6;background:var(--k);color:var(--cream);overflow:hidden;padding:20px 0;border-block:3px solid var(--k)}.band div{display:flex;width:max-content;will-change:transform;font:400 clamp(38px,5.4vw,82px)/1.2 Shrikhand,serif;white-space:nowrap}.band span{padding-right:.6em}
+
+/* Fiches : chaque bière recouvre la précédente */
+.pan{position:sticky;z-index:6;background:var(--bg);color:var(--ink);border-top:3px solid var(--k);border-radius:36px 36px 0 0;overflow:hidden}
+.pan>div{max-width:calc(var(--max) + 2*var(--pad));margin:auto;padding:108px var(--pad) 48px;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--gap);align-items:center}
+.pan h2{font-size:clamp(64px,10.2vw,158px)}.pan .kind{font-weight:700;font-size:22px;margin-top:10px}.pan .txt{max-width:33em;margin-top:14px;font-size:20px;line-height:1.48}
+.pan dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:18px;max-width:34em}.pan dt{font-weight:700}.add{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pic{position:relative;align-self:stretch;min-height:560px}.pic img{position:absolute;left:50%;top:50%;height:min(80svh,760px);will-change:transform;transition:none}
+
+.sec{position:relative;z-index:7;padding:clamp(100px,8.5vw,132px) 0}.in{max-width:calc(var(--max) + 2*var(--pad));margin:auto;padding:0 var(--pad)}
+.sec h2{font-size:clamp(42px,6.4vw,102px)}.lead{max-width:34em;margin-top:18px;font-size:21px;line-height:1.46}.sec h3{font-size:clamp(28px,2.7vw,42px)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:30px}
+#ephemeres{background:#FFB03A;border-top:3px solid var(--k);border-radius:36px 36px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:clamp(30px,4vw,56px)}
+.eph{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(16px,2vw,30px);align-items:center;border:3px solid var(--k);border-radius:28px;padding:clamp(20px,2.4vw,36px);background:var(--c);color:var(--t);box-shadow:8px 10px 0 var(--k);min-height:520px;overflow:hidden}
+@media(min-width:1101px){.eph:last-child{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}.eph>img{height:470px;margin:auto;transition:transform .45s var(--out)}@media(hover:hover){.eph:hover>img{transform:rotate(-5deg) scale(1.04)}}.duo .eph .fr{height:auto;margin:9px;aspect-ratio:1118/1283;box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--k)}.eph .fr img{position:absolute;inset:0}.eph p{margin-top:12px;line-height:1.42}.eph .chip{margin-top:18px}
+#formats{background:var(--cream)}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:clamp(30px,4vw,52px)}.tri .fr{height:clamp(300px,32vw,460px)}.cap{padding:0 9px}.cap p{margin-top:8px;max-width:28em}.cap ul{margin-top:12px}.cap li{padding:9px 0;border-top:2px solid;font-weight:700}
+#tireuses{background:#F2563F}.duo .fr{height:clamp(320px,40vw,560px)}
+#brasserie{padding:0;background:var(--k);height:210svh}#brasserie>div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}#cuv{position:absolute;inset:0;will-change:clip-path}#cuv img{width:100%;height:100%;object-fit:cover;will-change:transform}#brasserie h2{position:relative;font-size:clamp(54px,11vw,176px);padding:0 20px}
+#etapes{background:#A9B7F8;padding:0}.pinx{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:84px}.rail{display:flex;gap:clamp(28px,4vw,64px);width:max-content;padding:20px var(--pad) 0;will-change:transform}
+.st0{width:min(430px,76vw);align-self:center}.st0 h2{font-size:clamp(42px,5.2vw,80px)}.step{width:min(560px,78vw)}.step .fr{height:min(54svh,520px)}.step p{max-width:27em;margin-top:6px}
+#taproom{background:#FFC933}#taproom h2{font-size:clamp(42px,5.2vw,84px)}#taproom .fr{margin-bottom:26px}.tap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}.tap .fr{height:clamp(300px,36vw,500px)}
+#commande{background:var(--cream)}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,5vw,84px);margin-top:clamp(28px,4vw,52px)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:700}thead th{padding-bottom:8px;text-align:center}thead th:first-child{text-align:left}tbody tr{border-top:3px solid;transition:background-color .2s}tbody tr:hover{background:#FFE9B0}tbody th{padding:13px 0 13px 6px}tbody th b{display:block;font:400 28px/1.15 Shrikhand,serif}tbody th span{font-weight:500;font-size:16px}
+.q{display:flex;align-items:center;justify-content:center}.q button{width:44px;height:46px;font-size:25px;font-weight:700;border-radius:12px;transition:background-color .15s,color .15s,transform .15s}@media(hover:hover){.q button:hover{background:var(--k);color:var(--cream)}}.q button:active{transform:scale(.88)}.q output{min-width:1.6em;text-align:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}.q.nul output,.q.nul button:first-child{opacity:.45}
+.side>p{margin-top:20px;max-width:36em}address{font-style:normal;margin-top:20px}address a{display:inline-block;padding:9px 0;font-weight:700}
+form{display:grid;gap:16px;align-content:start;border:3px solid var(--k);border-radius:28px;padding:clamp(20px,2.4vw,36px);background:#fff;box-shadow:8px 10px 0 var(--k)}label{display:grid;gap:6px;font-weight:700}input,select,textarea{font:inherit;font-weight:500;color:inherit;width:100%;min-width:0;min-height:54px;padding:12px 16px;border:3px solid var(--k);border-radius:14px;background:#fff;transition:background-color .15s,box-shadow .15s}textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;background:#FFF6DC;box-shadow:4px 5px 0 var(--k)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}#sum{font-weight:700}
+footer{position:relative;z-index:7;background:var(--k);color:var(--cream);padding:36px 0;font-size:16px}footer .in{display:grid;gap:10px}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:700}footer nav a{padding:10px 0}
+dialog{border:3px solid #17120E;margin:auto;padding:36px 28px;border-radius:28px;background:var(--cream);color:var(--k);width:min(520px,calc(100vw - 36px));text-align:center;box-shadow:10px 12px 0 #17120E}dialog::backdrop{background:#FFC933}dialog img{height:120px;margin:0 auto 16px}dialog h2{font-size:clamp(32px,7vw,44px);margin-bottom:24px}#agebtns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}dialog p{margin-top:24px;font-size:16px}
+.fly{position:fixed;z-index:60;left:0;top:0;height:120px;pointer-events:none}
+@media(max-width:1100px){.top nav{gap:18px}.two,.eph{grid-template-columns:1fr}.eph{text-align:left;align-content:start}.eph>img{height:380px}}
+@media(max-width:820px){.top nav a:not(.btn){display:none}.top>div{padding:4px 6px 4px 12px}.top img{height:48px}.top.bar img{height:42px}
+#pick{left:10px;right:10px;bottom:18px;justify-content:center;gap:8px}#pick .chip{padding:0 9px;font-size:16px;box-shadow:3px 4px 0 var(--k)}
+#a1{top:92px;bottom:auto;width:auto;right:12px}#a1 h1{font-size:min(14.6vw,8.8svh)}#a2{left:16px;right:16px;bottom:80px;width:auto;font-size:17px;text-align:center}
+#t2{top:86px;bottom:auto;width:auto;right:10px}#t2 h2{font-size:min(9.8vw,5.4svh)}#t3{padding:0 14px;top:88px}#t3 h2{font-size:min(8.6vw,5svh)}
+.lab{gap:8px}.lab div{width:46vw}.lab b{font-size:22px}.lab span{font-size:16px;line-height:1.25}.tag{font-size:15px}.tag b{font-size:min(17px,4.3vw)}.tag p span{display:block}
+.pan>div{grid-template-columns:1fr;padding-top:92px;gap:10px;align-content:start}.sec{padding:104px 0 84px}.pan .pic{order:-1;min-height:0;height:40svh}.pan .pic img{height:40svh;top:0}.pan .txt{font-size:18px}
+.duo,.tri,.tap{grid-template-columns:1fr;gap:44px}.duo .fr,.tri .fr,.tap .fr{height:min(46svh,400px)}.eph{min-height:0}
+.pinx{position:static;height:auto;padding:104px 0 60px;overflow:visible}.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;padding-bottom:16px}.rail>*{flex:none;scroll-snap-align:start}}
+@media(max-width:560px){.pair{grid-template-columns:1fr}thead{position:absolute;clip-path:inset(50%)}tbody tr{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0 10px}tbody th{grid-column:1/-1;padding:0 0 8px}tbody td:not(:empty)::before{content:attr(data-f);display:block;text-align:center;font-weight:700}.q button{width:42px}.q output{min-width:1.1em}.pan dl{grid-template-columns:1fr;gap:0}.pan dd{margin-bottom:6px}.add{gap:10px}.add .chip{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#brasserie{height:100svh}}
+
+/* Version de démonstration : bandeau fixe de 30 px, le reste descend d'autant */
+.demo{position:fixed;z-index:41;left:0;right:0;top:0;height:30px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--k);color:var(--cream);font-size:15px;line-height:1;white-space:nowrap}.demo a{padding:7px 0;font-weight:700}
+.top{top:30px;padding-top:6px}#t3{top:max(108px,12svh)}.sec{padding-top:clamp(122px,9.5vw,146px)}#brasserie,#etapes{padding-top:0}.pan>div{padding-top:130px}.pinx{padding-top:106px}
+@media(max-width:820px){.demo{font-size:14px}#a1{top:112px}#t2{top:106px}#t3{top:108px}.sec{padding-top:124px}.pan>div{padding-top:114px}.pinx{padding-top:124px}}
+</style></head><body><p class="demo">Maquette, site officiel : <a href="https://www.pinupbieres.com/">pinupbieres.com</a></p>
+<dialog id="age" aria-labelledby="ageq"><img src="assets/logo.webp" alt="Pin-Up"><h2 id="ageq">Avez-vous 18 ans ou plus ?</h2><div id="agebtns"><button class="btn" id="yes">Oui, j’ai 18 ans</button><button class="btn" id="no">Non</button></div><p>Ceci est une maquette de démonstration. Le site officiel est <a href="https://www.pinupbieres.com/">pinupbieres.com</a>.</p><p id="agemsg">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</p></dialog>
+<header class="top" id="top"><div><a href="#haut" aria-label="Pin-Up, accueil"><img src="assets/logo.webp" alt="Pin-Up"></a><nav aria-label="Sections"><a href="#bieres">Nos bières</a><a href="#formats">Formats</a><a href="#tireuses">Tireuses</a><a href="#brasserie">La brasserie</a><a class="btn" id="buy" href="#commande">Commander</a></nav></div></header>
+<main id="haut"><div id="track"><section class="stage" id="st" aria-label="Nos quatre bières">
+<div class="ui" id="a1"><h1 class="pin">Qu’est-ce qu’il&nbsp;y&nbsp;a dedans&nbsp;?</h1></div><p class="ui" id="a2"></p>
+<div class="ui" id="t2"><h2 class="pin"></h2></div>
+<div class="ui" id="t3"><h2 class="pin">Et trois autres à découvrir</h2><p>Touchez une bière pour l’ouvrir.</p><a class="btn" href="#bieres">Lire les fiches</a></div>
+<div class="bt" id="bt" role="img"><div id="in"></div></div><canvas id="fx" aria-hidden="true"></canvas>
+<div class="ui" id="pick" role="group" aria-label="Choisir la bière à ouvrir"></div></section></div>
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+<div id="bieres"></div>
+<section class="sec" id="ephemeres"><div class="in"><h2 class="pin">Quand c’est fini, c’est fini</h2><p class="lead">À côté des quatre permanentes, des brassins ponctuels en 33&nbsp;cl, le temps d’une saison.</p>
+<div class="duo"><article class="eph" style="--c:#FFE3A3;--t:#17120E" data-r><img src="assets/bottle-maia.webp" alt="Bouteille de Maïa, étiquette à fleurs" loading="lazy"><div><h3>Maïa</h3><p><strong>Bière printanière, 5,5&nbsp;%</strong></p><p>Légère et florale, sous une étiquette solaire aux airs seventies.</p><button class="chip" data-add="Maïa, 33 cl" data-img="maia">+ 33 cl</button></div></article>
+<article class="eph" style="--c:#3A1466;--t:#FFF3FA" data-r><div class="fr"><img src="assets/label-pacific.webp" alt="Étiquette de la Pacific Dream, coucher de soleil sur la côte" loading="lazy"></div><div><h3>Pacific Dream</h3><p><strong>Hazy West Coast IPA, 6,5&nbsp;%</strong></p><p>Ananas, mangue, fruit de la passion et agrumes. Une amertume franche, qui dure.</p><button class="chip" data-add="Pacific Dream, 33 cl">+ 33 cl</button></div></article></div></div></section>
+<section class="sec" id="formats"><div class="in"><h2 class="pin">De la bouteille au fût</h2><div class="tri">
+<article data-r><div class="fr"><img data-p src="assets/gamme-4.webp" alt="Les quatre bières Pin-Up en 33 cl" loading="lazy"></div><div class="cap"><h3>La 33 cl</h3><p>Les quatre permanentes et les éphémères du moment, à l’unité ou au carton.</p></div></article>
+<article data-r><div class="fr"><img src="assets/grande-diva.webp" alt="Étiquette La Grande de la Diva" loading="lazy"></div><div class="cap"><h3>La Grande, 75 cl</h3><p>Même bière, même étiquette, avec le bandeau « La Grande » sur le flanc. Pour la table et les cadeaux.</p></div></article>
+<article data-r><div class="fr"><img data-p src="assets/futs-stock.webp" alt="Des fûts Pin-Up empilés sur des palettes" loading="lazy"></div><div class="cap"><h3>Le fût</h3><p>Pour les bars, les restaurants, les comités des fêtes et vos événements. Il va avec nos tireuses.</p></div></article></div></div></section>
+<section class="sec" id="tireuses"><div class="in"><h2 class="pin">La pression vient à vous</h2><p class="lead">Nous équipons vos réceptions, du dîner entre amis à la fête de village.</p><div class="duo">
+<article data-r><div class="fr"><img data-p src="assets/tireuse-medaillons.webp" alt="Tireuse Pin-Up avec les médaillons des bières" style="object-position:50% 85%" loading="lazy"></div><div class="cap"><h3>Un ou deux becs</h3><p>Installation simple, matériel prêt à servir.</p><ul><li>Mariages, anniversaires, baptêmes</li><li>Pots de départ</li><li>Une ou deux bières au choix</li></ul></div></article>
+<article data-r><div class="fr"><img data-p src="assets/tireuse-bar.webp" alt="Bar mobile aux couleurs de Pin-Up" loading="lazy"></div><div class="cap"><h3>Le grand format, sur roulettes</h3><p>Pensé pour le débit continu et les gros volumes.</p><ul><li>Fêtes de village et comités des fêtes</li><li>Tournois et événements sportifs</li><li>Manifestations associatives</li></ul></div></article></div>
+<div class="act"><a class="btn" href="#commande" data-sujet="Location de tireuse">Demander un devis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><span>Retrait à Ayguesvives ou livraison. Dites-nous le nombre d’invités et la durée.</span></div></div></section>
+<section class="sec" id="brasserie"><div><div id="cuv"><img src="assets/hero-cuverie.webp" alt="Les cuves en inox de la brasserie, à Ayguesvives" loading="lazy"></div><h2 class="pin">Tout se fait ici</h2></div></section>
+<section class="sec" id="etapes"><div class="pinx"><div class="rail" id="rail" tabindex="0" aria-label="Les étapes de fabrication">
+<div class="st0"><h2 class="pin">De la cuve à la capsule</h2><p class="lead">Chaque brassin est suivi de bout en bout, sans quitter Ayguesvives.</p></div>
+<article class="step"><div class="fr"><img src="assets/brasserie-whirlpool.webp" alt="Une cuve ouverte d’où s’échappe la vapeur" loading="lazy"></div><div class="cap"><h3>On brasse</h3><p>De l’eau, des malts d’orge, du houblon, et une salle de brassage de 20 hectolitres.</p></div></article>
+<article class="step"><div class="fr"><img src="assets/brasserie-cuverie.webp" alt="Deux rangées de fermenteurs en inox" loading="lazy"></div><div class="cap"><h3>On laisse fermenter</h3><p>Huit fermenteurs : assez pour les quatre permanentes et les éphémères.</p></div></article>
+<article class="step"><div class="fr"><img src="assets/brasserie-brasseur.webp" alt="Deux brasseurs au travail sur une cuve" loading="lazy"></div><div class="cap"><h3>On surveille</h3><p>Matières premières, fermentation, filtration, carbonatation : tout est contrôlé sur place.</p></div></article>
+<article class="step"><div class="fr"><img src="assets/conditionnement.webp" alt="La machine de conditionnement" style="object-position:50% 34%" loading="lazy"></div><div class="cap"><h3>On met en bouteille</h3><p>En 33&nbsp;cl, en 75&nbsp;cl et en fût, avant l’expédition.</p></div></article></div></div></section>
+<section class="sec" id="taproom"><div class="in tap"><div class="fr" data-r><img data-p src="assets/taproom-bar.webp" alt="Le futur taproom, dans les murs de la brasserie" loading="lazy"></div><div><h2 class="pin">Rendez-vous en 2027</h2><p class="lead">Un taproom et une boutique ouvriront dans les murs de la brasserie. D’ici là, la vente directe se fait sur rendez-vous, et les visites de groupe sur demande.</p><div class="act"><a class="btn" href="#commande" data-sujet="Visite ou vente directe">Prendre rendez-vous<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div></div></section>
+<section class="sec" id="commande"><div class="in"><h2 class="pin">Votre demande</h2><div class="two"><div class="side"><table><thead><tr><th scope="col">Bière</th><th scope="col">33 cl</th><th scope="col">75 cl</th><th scope="col">Fût</th></tr></thead><tbody id="rows"></tbody></table><p>Nous vous confirmons les prix, les disponibilités et le retrait. Les éphémères dépendent de la saison.</p><address>2 chemin de la Val Priout, 31450 Ayguesvives<br>Vente directe sur rendez-vous<br><a href="https://www.pinupbieres.com/">Commander sur le site officiel</a></address></div>
+<form id="form"><p id="sum" role="status"></p><label>Objet<select name="sujet"><option>Commande de bières</option><option>Location de tireuse</option><option>Visite ou vente directe</option><option>Bar, restaurant, revendeur</option><option>Comité des fêtes, association</option><option>Autre</option></select></label><label>Nom<input name="nom" autocomplete="name" required></label><div class="pair"><label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label><label>Date souhaitée<input name="date" type="date"></label></div><label>Message<textarea name="msg" placeholder="Nombre d’invités, lieu, questions…"></textarea></label><button class="btn">Voir ma demande</button><p id="note" role="status" style="white-space:pre-line">Démonstration : rien ne sera envoyé à la brasserie.</p></form></div></div></section></main>
+<footer><div class="in"><nav aria-label="Bas de page"><a href="#bieres">Nos bières</a><a href="#ephemeres">Éphémères</a><a href="#formats">Formats</a><a href="#tireuses">Tireuses</a><a href="#brasserie">La brasserie</a><a href="#taproom">Taproom</a><a href="#commande">Commander</a></nav><p>L’abus d’alcool est dangereux pour la santé. À consommer avec modération. Vente interdite aux mineurs de moins de 18 ans.</p><p>Bière Toulousaine Pin Up, SARL au capital de 20 000 €. RCS Toulouse 848 866 406. <a href="https://www.pinupbieres.com/">Mentions légales</a></p></div></footer>
+<script>
+const NB='\u00a0',B=[
+{n:'Diva',f:'diva',g:'Blonde',p:'5,5',a:'notre blonde',nez:'Fruitée et florale, avec des notes d’agrumes',h:'triple houblonnage',d:'Une robe dorée comme un champ d’orge au soleil. Les agrumes arrivent d’abord, les fleurs suivent, et rien ne prend le dessus.',i:'Eau, malts d’orge, triple houblonnage, levure',bg:'#FFC933',ink:'#2B1B04'},
+{n:'Muse',f:'muse',g:'Blanche',p:'4,8',a:'notre blanche',nez:'Écorces d’orange douce et amère, touche de coriandre',h:'triple houblonnage',d:'Une blanche fraîche et douce. L’écorce d’orange, douce et amère, puis une pointe épicée de coriandre.',i:'Eau, malts d’orge, triple houblonnage, levure',bg:'#A6B5F7',ink:'#141C52'},
+{n:'Effrontée',f:'effrontee',g:'Rousse',p:'5,7',a:'notre rousse',nez:'Malts caramélisés, épices et houblons délicats',h:'triple houblonnage',d:'Rousse comme un coucher de soleil d’automne. Des malts caramélisés, des épices, et des houblons délicats pour finir.',i:'Eau, malts d’orge, triple houblonnage, levure',bg:'#FF8F78',ink:'#42090F'},
+{n:'Sauvage',f:'sauvage',g:'IPA',p:'6,2',a:'notre IPA',nez:'Papaye et mangue, fraîcheur résineuse, amertume affirmée',h:'houblonnage à cru',d:'Papaye et mangue au nez, puis une fraîcheur herbacée et résineuse. L’amertume est affirmée, et elle l’assume.',i:'Eau, malts d’orge, houblonnage à cru, levure',bg:'#BBD65A',ink:'#10291A'}];
+B.forEach(b=>b.k=b.g+', '+b.p+NB+'%');
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(v,a,b)=>cl((v-a)/(b-a)),sm=t=>t*t*(3-2*t),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const st=$('st'),bt=$('bt'),track=$('track'),src=f=>'assets/bottle-'+f+'.webp',OUT='cubic-bezier(.23,1,.32,1)';
+/* Lettrage : un bloc par mot */
+const pin=(e,t)=>{e.innerHTML='';t.trim().split(/ +/).forEach((g,i)=>{if(i)e.append(' ');const G=document.createElement('i');g.split(NB).forEach((w,j)=>{if(j)G.append(' ');const s=document.createElement('span');s.textContent=s.dataset.t=w;G.append(s)});e.append(G)})};
+const pop=(e,delay=0)=>{if(!calm)[...e.children].forEach((s,i)=>s.animate([{transform:'translateY(.55em) rotate(-7deg) scale(.8)',opacity:0},{transform:'translateY(-.05em) rotate(1.2deg) scale(1.03)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:620,delay:delay+i*70,easing:'ease-out',fill:'backwards'}))};
+/* Fiches */
+$('bieres').innerHTML=B.map(b=>'<article class="pan" style="--bg:'+b.bg+';--ink:'+b.ink+'"><div><div><h2 class="pin">'+b.n+'</h2><p class="kind">'+b.k+'</p><p class="txt">'+b.d+'</p><dl><dt>Dedans</dt><dd>'+b.i+'</dd><dt>Formats</dt><dd>33 cl, 75 cl et fût, toute l’année</dd></dl><div class="add">'+['33 cl','75 cl','Fût'].map(f=>'<button class="chip" data-add="'+b.n+', '+f+'" data-img="'+b.f+'">+ '+f+'</button>').join('')+'</div></div><div class="pic"><img src="'+src(b.f)+'" alt="Bouteille de '+b.n+'"></div></div></article>').join('');
+all('h1.pin,h2.pin').forEach(e=>pin(e,e.textContent));
+$('band').innerHTML=(B.map(b=>'<span style="color:'+b.bg+'">'+b.n+'</span>').join('')+'<span>brassées à Ayguesvives</span>').repeat(4);
+/* Bouteille coupée en quatre. Repères en pixels de la photo : capsule, col, étiquette, fond */
+const CUT=[0,45,513,875,970],E=[0,0,15,15,0];
+const sl=[0,1,2,3].map(i=>{const a=CUT[i],b=CUT[i+1]+(i<3?1.6:0),d=document.createElement('div');d.className='sl';d.style.zIndex=4-i;d.innerHTML=(E[i]?'<i class="face" style="top:'+(a-14)+'px"></i>':'')+'<img alt="">';d.lastChild.style.clipPath='path("M-4 '+a+' Q117 '+(a+E[i]*2)+' 239 '+a+' L239 '+b+' Q117 '+(b+E[i+1]*2)+' -4 '+b+' Z")';$('in').append(d);return d});
+const LAB=[['La capsule',22,46],['Le nez',330,80],['L’étiquette',690,118],['Le fond',918,118]].map(([t,y,w])=>{const d=document.createElement('div');d.className='lab';d.innerHTML='<i></i><div><b>'+t+'</b><span></span></div>';st.append(d);return{d,y,w,l:d.firstChild,t:d.querySelector('span')}});
+const RANGE=B.map((b,i)=>{const m=document.createElement('img');m.className='mate';m.src=src(b.f);m.alt='';st.append(m);const t=document.createElement('button');t.className='tag';t.innerHTML='<b>'+b.n+'</b><p>'+b.k.replace(', ',', <span>')+'</span></p>';t.setAttribute('aria-label','Ouvrir la '+b.n+', '+b.k);t.onclick=()=>{pick(i);jump(.47)};t.onpointerenter=()=>{hov=i};t.onpointerleave=()=>{hov=-1};st.append(t);return{m,t,h:0}});
+const tabs=B.map((b,i)=>{const t=document.createElement('button');t.className='chip';t.textContent=b.n;t.onclick=()=>pick(i);$('pick').append(t);return t});
+let W,H,small,dirty=true,cur=-1,hov=-1,S={o:0};
+const jump=v=>scrollTo({top:track.offsetTop+v*5.9*innerHeight,behavior:calm?'instant':'smooth'});
+function pick(i){if(i===cur)return;const first=cur<0;cur=i;const b=B[i],r=document.documentElement.style;r.setProperty('--bg',b.bg);r.setProperty('--ink',b.ink);
+ const la=b.n==='Effrontée'?'L’':'La ';sl.forEach(d=>d.lastChild.src=src(b.f));bt.setAttribute('aria-label','Bouteille de '+b.n+' qui s’ouvre en quatre parties');
+ $('a2').textContent='On ouvre '+la.toLowerCase()+b.n+', '+b.a+', de la capsule jusqu’au fond.';const h=$('t2').firstChild;pin(h,la+b.n+', pièce'+NB+'par'+NB+'pièce');
+ ['33 cl, 75 cl ou fût',b.nez,b.k+', '+b.h,'Mise en bouteille à Ayguesvives'].forEach((t,j)=>LAB[j].t.textContent=t);
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===i));dirty=true;
+ if(!first&&!calm){pop(h);$('in').animate([{transform:'translateY(60px) scale(.9) rotate(-5deg)',opacity:.2},{transform:'translateY(-6px) scale(1.015) rotate(.8deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:460,easing:'ease-out'});for(let k=0;k<16;k++)bubble(1)}}
+const size=()=>{W=st.clientWidth;H=st.clientHeight;small=W<=820;const d=Math.min(2,devicePixelRatio||1),c=$('fx');c.width=W*d;c.height=H*d;fx.setTransform(d,0,0,d,0,0);
+ all('.pan').forEach(p=>p.style.top=Math.min(0,innerHeight-p.offsetHeight)+'px');const R=$('rail');RX=(!small&&!calm)?Math.max(0,R.scrollWidth-W):0;$('etapes').style.height=RX?RX+innerHeight+'px':'';R.style.transform='';if(calm&&!small)R.style.cssText='overflow-x:auto;width:auto';
+ bandW=$('band').scrollWidth/4;dirty=true};
+const fx=$('fx').getContext('2d');let RX=0,bandW=1;addEventListener('resize',size);
+/* Bulles : elles sortent de la bouteille ouverte */
+let P=[];function bubble(burst){if(!S.k||P.length>70)return;const f=Math.random()<.6?2:3;P.push({x:S.cx+(Math.random()-.5)*200*S.k,y:S.cy+(CUT[f]-485+S.off(f))*S.k,r:(1.5+Math.random()*5.5)*(small?.7:1),v:60+Math.random()*110+(burst?90:0),w:Math.random()*6,t:0,l:.8+Math.random()*1})}
+function bubbles(dt){fx.clearRect(0,0,W,H);if(S.o>.5&&Math.random()<dt*.022)bubble();P=P.filter(p=>(p.t+=dt/1000)<p.l);for(const p of P){p.y-=p.v*dt/1000;const a=Math.sin(Math.PI*p.t/p.l),x=p.x+Math.sin(p.t*5+p.w)*7;fx.beginPath();fx.arc(x,p.y,p.r,0,7);fx.fillStyle='rgba(255,248,232,'+a*.75+')';fx.fill();fx.lineWidth=1.5;fx.strokeStyle='rgba(23,18,14,'+a*.55+')';fx.stroke()}}
+const vis=(e,o,tf)=>{e.style.opacity=o;e.style.visibility=o<=.01?'hidden':'visible';if(tf!==undefined)e.style.transform=tf};
+function draw(s,now){
+ const k1=io(seg(s,.03,.2)),o=io(seg(s,.2,.36))*(1-io(seg(s,.6,.72))),land=io(seg(s,.72,.86)),live=calm?0:1;
+ const T=small?$('t2').offsetTop+$('t2').offsetHeight+34:0,F=small?104:0,G=small?62:92,tot=970+G*3;
+ const top0=$('a1').offsetTop+$('a1').offsetHeight+10,bot0=$('a2').offsetTop,room=bot0-top0;
+ const h0=small?Math.max(.18,(room-6)/1010):Math.min(H*.9/970,W*.155/235),cx0=W*(small?.5:.6),cy0=small?(top0+bot0)/2:H*.53;
+ const h1=Math.min((small?H-T-F:H*.92-38)/tot,small?9:W*.13/235),cx1=W*(small?.19:.52),cy1=small?T+(H-T-F)/2:H*.51+20;
+ const by=H-(small?84+H*.04:84),lh=Math.min(small?Math.min(H*.42,W*.94):H*.52,by-$('t3').offsetTop-$('t3').offsetHeight-18),h2=lh/970,sp=small?W*.235:Math.min(W*.17,lh*.46),lx=j=>W/2+(j-1.5)*sp;
+ let k=lerp(h0,h1,k1),cx=lerp(cx0,cx1,k1),cy=lerp(cy0,cy1,k1)+live*(1-k1)*Math.sin(now/1100)*7,r=lerp(9+live*Math.sin(now/1500)*1.6,0,k1);k=lerp(k,h2,land);cx=lerp(cx,lx(cur),land);cy=lerp(cy,by-lh/2,land);r+=Math.sin(land*Math.PI)*-14*live;
+ const lift=j=>RANGE[j].h*-16;cy+=lift(cur)*land;
+ bt.style.transform='translate('+cx+'px,'+cy+'px) rotate('+r+'deg) scale('+k+') translate(-117.5px,-485px)';
+ const off=i=>(i-1.5)*G*o;S={o,cx,cy,k,off};sl.forEach((d,i)=>{d.style.transform='translateY('+(off(i)+live*o*Math.sin(now/900+i*1.3)*5)+'px) rotate('+live*o*Math.sin(now/1300+i*2)*1.1+'deg)';if(E[i])d.firstChild.style.opacity=cl(o*6)});
+ LAB.forEach((L,i)=>{const a=sm(seg(s,.31+.014*i,.37+.014*i))*(1-sm(seg(s,.59,.63))),x=cx+L.w*k+8,len=Math.max(14,cx+118*k+(small?24:70)-x);L.l.style.width=len+'px';L.l.style.transform='scaleX('+a+')';vis(L.d,a,'translate('+(x+(1-a)*30)+'px,'+(cy+(L.y-485+off(i))*k)+'px) translateY(-50%)')});
+ RANGE.forEach((R,j)=>{const q=seg(s,.77+.022*j,.87+.022*j),a=sm(cl(q*1.6)),up=q<1?Math.pow(1-q,3)*160-Math.sin(q*Math.PI)*14:0,th=lh+(small?72:76);vis(R.m,j===cur?0:a,'translate('+(lx(j)-117.5*h2)+'px,'+(by-lh+up*live+lift(j))+'px) scale('+h2+')');R.t.style.setProperty('--w',sp+'px');R.t.style.height=th+'px';vis(R.t,a,'translate('+(lx(j)-sp/2)+'px,'+(by-lh)+'px)')});
+ const out=1-sm(seg(s,.03,.1));vis($('a1'),out,'translateY('+-seg(s,0,.1)*60+'px) rotate('+-seg(s,0,.1)*4*live+'deg)');vis($('a2'),out);
+ vis($('t2'),sm(seg(s,.15,.22))*(1-sm(seg(s,.62,.7))),'translateX('+(1-sm(seg(s,.15,.24)))*-80*live+'px)');vis($('pick'),1-sm(seg(s,.62,.7)));vis($('t3'),sm(seg(s,.82,.9)),'translateY('+(1-seg(s,.82,.9))*30+'px) scale('+(live?lerp(.9,1,sm(seg(s,.82,.92))):1)+')')}
+/* Une seule boucle pour tout le mouvement */
+const pans=all('.pan'),pics=pans.map(p=>p.querySelector('.pic img')),par=all('[data-p]'),links=all('.top nav a[href^="#"]:not(.btn)');
+function page(y){const vh=innerHeight,rc=e=>e.getBoundingClientRect();
+ $('top').classList.toggle('bar',y>track.offsetHeight-vh*.4);
+ const at=['commande','taproom','etapes','brasserie','tireuses','formats','ephemeres','bieres'].find(i=>rc($(i)).top<vh*.5),map={etapes:'brasserie',taproom:'brasserie',ephemeres:'bieres'};links.forEach(a=>a.getAttribute('href')==='#'+(map[at]||at)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ if(calm){pics.forEach(i=>i.style.transform=small?'translateX(-50%)':'translate(-50%,-50%) rotate(7deg)');return}
+ $('band').style.transform='translateX('+-((y*.45)%bandW)+'px) ';
+ pans.forEach((p,i)=>{const t=rc(p).top/vh;if(t<1.1){const e=cl(t),q=1-Math.pow(1-e,2);pics[i].style.transform=(small?'translate(-50%,':'translate(-50%,-50%) translateY(')+q*150+'px) rotate('+lerp(7,-22,q)+'deg)'}});
+ par.forEach(i=>{const r=rc(i.parentNode);if(r.bottom>-50&&r.top<vh+50)i.style.transform='translateY('+(cl((r.top+r.height/2)/vh,-.2,1.2)-.5)*-6.5+'%)'});
+ const b=rc($('brasserie'));if(b.top<vh&&b.bottom>0){const q=sm(seg(-b.top,-vh*.35,vh*.85)),v=(1-q);$('cuv').style.clipPath='inset('+v*20+'% '+v*24+'% round '+v*40+'px)';$('cuv').firstChild.style.transform='scale('+lerp(1.28,1.02,q)+')'}
+ if(RX)$('rail').style.transform='translateX('+-cl(-rc($('etapes')).top,0,RX)+'px)'}
+let s=-1,last=0,py=-1;
+function loop(n){const y=scrollY,goal=cl((y-track.offsetTop)/(innerHeight*5.9)),dt=Math.min(120,n-last);last=n;const was=s;s=calm||s<0?goal:s+(goal-s)*(1-Math.exp(-dt/120));if(Math.abs(goal-s)<.0001)s=goal;
+ const on=y<track.offsetHeight;RANGE.forEach((R,j)=>{R.h+=((hov===j?1:0)-R.h)*(1-Math.exp(-dt/70))});
+ if(on&&(s!==was||dirty||!calm))draw(s,n);if(on&&!calm)bubbles(dt);if(y!==py||dirty)page(y);py=y;dirty=false;requestAnimationFrame(loop)}
+/* Apparitions */
+const seen=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);if(e.target.matches('.pin'))pop(e.target);else e.target.animate([{transform:'translateY(70px) rotate(1.6deg)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:OUT})}),{threshold:.15});
+if(!calm)all('.pan .pin,.sec .pin,[data-r]').forEach(e=>seen.observe(e));
+const intro=()=>{if(calm||scrollY>innerHeight*.4)return;pop($('a1').firstChild,150);$('in').animate([{transform:'translateY(-125%) rotate(-24deg)'},{transform:'translateY(2.5%) rotate(3deg)',offset:.62},{transform:'translateY(-.8%) rotate(-1deg)',offset:.82},{transform:'none'}],{duration:950,easing:'ease-out'});tabs.forEach((t,i)=>t.animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:600+i*60,easing:OUT,fill:'backwards'}))};
+/* Commande */
+let cart=new Map;try{cart=new Map(JSON.parse(sessionStorage.getItem('cart')||'[]'))}catch{}
+const FM=['33 cl','75 cl','Fût'],ROW=[...B.map(b=>[b.n,b.k,FM]),['Maïa','Printanière, 5,5'+NB+'%',['33 cl']],['Pacific Dream','Hazy IPA, 6,5'+NB+'%',['33 cl']]];
+$('rows').innerHTML=ROW.map(([n,k,F])=>'<tr><th scope="row"><b>'+n+'</b><span>'+k+'</span></th>'+FM.map(f=>{if(!F.includes(f))return'<td></td>';const q=n+', '+f;return'<td data-f="'+f+'"><div class="q" data-k="'+q+'"><button type="button" data-d="-1" aria-label="Retirer '+q+'">−</button><output>0</output><button type="button" data-d="1" aria-label="Ajouter '+q+'">+</button></div></td>'}).join('')+'</tr>').join('');
+function show(){all('.q').forEach(q=>{const n=cart.get(q.dataset.k)||0;q.querySelector('output').textContent=n;q.classList.toggle('nul',!n)});all('[data-add]').forEach(b=>{const n=cart.get(b.dataset.add),f=b.dataset.add.split(', ')[1];b.textContent=n?f+' × '+n:'+ '+f;b.classList.toggle('has',!!n);b.setAttribute('aria-label','Ajouter '+b.dataset.add+(n?', déjà '+n:''))});const c=[...cart.values()].reduce((a,b)=>a+b,0);$('buy').textContent=c?'Commander ('+c+')':'Commander';$('sum').textContent=c?'Votre sélection : '+[...cart].map(([k,q])=>q+' × '+k).join(' ; ')+'.':'Aucune bière ajoutée pour l’instant.';try{sessionStorage.setItem('cart',JSON.stringify([...cart]))}catch{}}
+const set=(k,d)=>{const n=Math.max(0,(cart.get(k)||0)+d);n?cart.set(k,n):cart.delete(k);show()};
+const bump=()=>$('buy').animate([{transform:'scale(1)'},{transform:'scale(1.14) rotate(-3deg)',offset:.35},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+function fly(b){if(calm)return;if(!b.dataset.img)return bump();const i=new Image;i.src=src(b.dataset.img);i.className='fly';i.alt='';document.body.append(i);const a=b.getBoundingClientRect(),z=$('buy').getBoundingClientRect(),x0=a.left+a.width/2-15,y0=a.top-90,x1=z.left+z.width/2-15,y1=z.top-40;
+ i.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(.7)',opacity:0},{transform:'translate('+x0+'px,'+(y0-20)+'px) rotate(-8deg)',opacity:1,offset:.2},{transform:'translate('+lerp(x0,x1,.6)+'px,'+(Math.min(y0,y1)+10)+'px) rotate(14deg) scale(.8)',opacity:1,offset:.7},{transform:'translate('+x1+'px,'+y1+'px) rotate(30deg) scale(.25)',opacity:.2}],{duration:680,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{i.remove();bump()}}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){set(b.parentNode.dataset.k,+b.dataset.d);if(!calm)b.parentNode.querySelector('output').animate([{transform:'scale(1.5)'},{transform:'none'}],{duration:220,easing:OUT})}});
+document.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add){set(add.dataset.add,1);return fly(add)}const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.dataset.sujet)$('form').sujet.value=a.dataset.sujet;document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:calm?'instant':'smooth'})});
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,L=[...cart].map(([k,q])=>'- '+q+' x '+k),body=['Bonjour,','',...(f.msg.value?[f.msg.value,'']:[]),...(L.length?['Bières souhaitées :',...L,'']:[]),...(f.date.value?['Date souhaitée : '+f.date.value.split('-').reverse().join('/')]:[]),'Nom : '+f.nom.value,...(f.tel.value?['Téléphone : '+f.tel.value]:[])].join('\r\n');
+ $('note').textContent='Démonstration, rien n’est envoyé. Voici ce que recevrait la brasserie :\n\n'+f.sujet.value+'\n\n'+body});
+pick(3);size();show();document.fonts.ready.then(()=>{size()});addEventListener('load',size);requestAnimationFrame(loop);
+/* Âge */
+const dlg=$('age');let adult=false;try{adult=sessionStorage.getItem('18')==='1'}catch{}if(!adult){dlg.showModal();document.documentElement.style.overflow='hidden'}else document.fonts.ready.then(intro);
+dlg.addEventListener('cancel',e=>e.preventDefault());dlg.addEventListener('close',()=>{if(!adult)dlg.showModal()});
+$('yes').onclick=()=>{adult=true;try{sessionStorage.setItem('18','1')}catch{}document.documentElement.style.overflow='';dlg.close();intro()};
+$('no').onclick=()=>{$('agebtns').remove();$('ageq').textContent='Ce site est réservé aux adultes';$('agemsg').textContent='La vente d’alcool aux mineurs de moins de 18 ans est interdite.'};
+</script></body></html>
