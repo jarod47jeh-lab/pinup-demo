@@ -215,7 +215,7 @@ drawTrio(); show();
 $('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target), o = $('#res'); o.textContent = `${f.get('sujet')}\n${[...cart].map(([k, q]) => `${q} × ${k}`).join('\n') || 'Aucune bière choisie'}\n${f.get('nom')}${f.get('date') ? ', pour le ' + f.get('date').split('-').reverse().join('/') : ''}\n${f.get('msg') || ''}\n\nDémonstration : rien n’est envoyé. Pour une vraie commande, passez par pinupbieres.com.`; o.hidden = false; o.focus(); });
 
 /* ---------- Entrée ---------- */
-function enter() { if (entered) return; entered = true; document.body.classList.add('go'); if (!calm) tw = { a: -3, b: 0, t0: performance.now(), d: 1700 }; }
+function enter() { if (entered) return; entered = true; document.body.classList.add('go'); navMark(true); if (!calm) tw = { a: -3, b: 0, t0: performance.now(), d: 1700 }; }
 flavour(0, 1, true); size(); addEventListener('resize', size); document.fonts.ready.then(size);
 const dlg = $('#age'); let adult = false; try { adult = sessionStorage.getItem('18') === '1'; } catch { }
 let ready = false; const start = () => { if (ready && adult) enter(); };
